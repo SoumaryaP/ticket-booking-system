@@ -1,0 +1,9 @@
+node_modules
+dist
+data
+tmp
+playwright-report
+test-results
+package-lock.json
+docs/api-test-results.txt
+prompts
