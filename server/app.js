@@ -93,6 +93,7 @@ export function createApp({
   app.disable("x-powered-by");
   app.use(express.json({ limit: "32kb" }));
   app.use((req, res, next) => {
+    req.body ??= {};
     res.set({
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "same-origin",

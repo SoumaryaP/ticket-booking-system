@@ -19,11 +19,15 @@ const event = (extra = {}) => ({
   ...extra,
 });
 const auth = (token) => ({ Authorization: `Bearer ${token}` });
-test('missing request bodies return validation errors instead of server errors', async () => {
-  assert.equal((await request(app).post('/api/auth/register')).status, 400);
-  assert.equal((await request(app).post('/api/auth/login')).status, 400);
+test("missing request bodies return validation errors instead of server errors", async () => {
+  assert.equal((await request(app).post("/api/auth/register")).status, 400);
+  assert.equal((await request(app).post("/api/auth/login")).status, 400);
   const e = await create();
-  assert.equal((await request(app).post(`/api/events/${e.id}/book`).set(auth(user))).status, 400);
+  assert.equal(
+    (await request(app).post(`/api/events/${e.id}/book`).set(auth(user)))
+      .status,
+    400,
+  );
 });
 async function register(email) {
   const response = await request(app)
