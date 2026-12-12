@@ -1,0 +1,95 @@
+
+> ticket-booking-system@1.0.0 test:coverage
+> node --experimental-test-coverage --test test/*.test.js
+
+TAP version 13
+# (node:28908) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: missing request bodies return validation errors instead of server errors
+ok 1 - missing request bodies return validation errors instead of server errors
+  ---
+  duration_ms: 376.4655
+  type: 'test'
+  ...
+# Subtest: authentication validates input, hashes passwords, and prevents privilege escalation
+ok 2 - authentication validates input, hashes passwords, and prevents privilege escalation
+  ---
+  duration_ms: 516.4193
+  type: 'test'
+  ...
+# Subtest: passwords preserve leading and trailing spaces during login
+ok 3 - passwords preserve leading and trailing spaces during login
+  ---
+  duration_ms: 455.1464
+  type: 'test'
+  ...
+# Subtest: only admins can mutate events; codes are unique on create and update
+ok 4 - only admins can mutate events; codes are unique on create and update
+  ---
+  duration_ms: 328.6649
+  type: 'test'
+  ...
+# Subtest: search combines name, venue, category, date and price filters and excludes past events
+ok 5 - search combines name, venue, category, date and price filters and excludes past events
+  ---
+  duration_ms: 306.7428
+  type: 'test'
+  ...
+# Subtest: invalid ticket quantities never change inventory
+ok 6 - invalid ticket quantities never change inventory
+  ---
+  duration_ms: 364.1539
+  type: 'test'
+  ...
+# Subtest: booking snapshots price, records ownership and survives database reopening
+ok 7 - booking snapshots price, records ownership and survives database reopening
+  ---
+  duration_ms: 546.7542
+  type: 'test'
+  ...
+# Subtest: competing requests cannot oversell inventory
+ok 8 - competing requests cannot oversell inventory
+  ---
+  duration_ms: 563.0162
+  type: 'test'
+  ...
+# Subtest: only owner can cancel once; cancellation restores seats
+ok 9 - only owner can cancel once; cancellation restores seats
+  ---
+  duration_ms: 615.7567
+  type: 'test'
+  ...
+# Subtest: past events cannot be booked or cancelled
+ok 10 - past events cannot be booked or cancelled
+  ---
+  duration_ms: 593.2476
+  type: 'test'
+  ...
+# Subtest: adding seats requires admin and a positive whole number; booked events cannot be deleted
+ok 11 - adding seats requires admin and a positive whole number; booked events cannot be deleted
+  ---
+  duration_ms: 627.714
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6243.4649
+# start of coverage report
+# -------------------------------------------------------------
+# file         | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------
+# server       |        |          |         | 
+#  app.js      |  99.15 |    86.79 |   91.43 | 50-52
+#  database.js | 100.00 |   100.00 |  100.00 | 
+# test         |        |          |         | 
+#  api.test.js | 100.00 |   100.00 |  100.00 | 
+# -------------------------------------------------------------
+# all files    |  99.62 |    89.39 |   94.74 | 
+# -------------------------------------------------------------
+# end of coverage report

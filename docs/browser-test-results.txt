@@ -1,0 +1,11 @@
+
+> ticket-booking-system@1.0.0 test:e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ok 1 e2e\booking.spec.js:4:1 › registration, filters, booking, cancellation, and mobile layout (5.1s)
+  ok 2 e2e\booking.spec.js:74:1 › admin can create, update, add seats, and delete an event (2.8s)
+
+  2 passed (12.7s)
