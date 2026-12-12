@@ -41,6 +41,11 @@ test('authentication validates input, hashes passwords, and prevents privilege e
   assert.equal((await request(app).get('/api/events')).status, 401);
   assert.equal((await request(app).get('/api/events').set(auth('invalid'))).status, 401);
 });
+test('passwords preserve leading and trailing spaces during login', async () => {
+  const credentials = { name: 'Space User', email: 'spaces@test.com', password: '  correct horse  ' };
+  assert.equal((await request(app).post('/api/auth/register').send(credentials)).status, 201);
+  assert.equal((await request(app).post('/api/auth/login').send(credentials)).status, 200);
+});
 test('only admins can mutate events; codes are unique on create and update', async () => {
   assert.equal((await request(app).post('/api/events').set(auth(user)).send(event())).status, 403);
   const first = await create();
