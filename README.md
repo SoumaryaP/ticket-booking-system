@@ -27,7 +27,7 @@ npm run build
 npm start
 ```
 
-Open **http://localhost:3001**. Register a regular account, or sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from your `.env`. A fresh local `.env` and seeded database have already been prepared in this workspace; they are intentionally excluded from Git.
+Open **http://localhost:3100**. Register a regular account, or sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from your `.env`. A fresh local `.env` and seeded database have already been prepared in this workspace; they are intentionally excluded from Git.
 
 On macOS/Linux, use `cp .env.example .env` instead of `Copy-Item`.
 
@@ -40,7 +40,7 @@ npm run dev
 npm run dev:web
 ```
 
-Open http://localhost:5173. Vite proxies `/api` to port 3001. The production server serves the built SPA and API from the same origin. `PORT` can change the production port; update the Vite proxy if changing the development backend port.
+Open http://localhost:5173. Vite proxies `/api` to port 3100. The production server serves the built SPA and API from the same origin. `PORT` can change the production port; the Vite proxy reads PORT from .env automatically.
 
 ### Seed data
 
